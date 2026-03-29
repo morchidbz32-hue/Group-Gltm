@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groupe GLTM - تأجير المعدات الثقيلة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FFC107;
+            --secondary: #212121;
+            --accent: #FF6F00;
+            --gold: #FFD700;
+            --dark: #0a0a0a;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--dark);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* تأثير الجزيئات المتحركة */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* شريط التنقل العائم */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,193,7,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(0,0,0,0.95);
+            padding: 15px 50px;
+            box-shadow: 0 5px 30px rgba(255,193,7,0.2);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            height: 60px;
+            filter: drop-shadow(0 0 10px rgba(255,193,7,0.5));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .company-name {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--primary), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255,193,7,0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+            transition: all 0.3s;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            text-shadow: 0 0 20px rgba(255,193,7,0.8);
+        }
+
+        /* القسم الرئيسي البطل */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://image2url.com/r2/default/images/1774790283607-b02b1cb8-4118-406d-a80a-2eb90d74770d.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15; /* ضباب بنسبة 15% كما طلب */
+            filter: blur(2px);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.8) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero-logo {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 30px;
+            position: relative;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 20px rgba(255,193,7,0.5)); }
+            50% { transform: scale(1.05); filter: drop-shadow(0 0 40px rgba(255,193,7,0.8)); }
+        }
+
+        .hero-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 60px rgba(255,193,7,0.4);
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, var(--primary) 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(255,193,7,0.5); }
+            to { text-shadow: 0 0 40px rgba(255,193,7,0.8), 0 0 60px rgba(255,215,0,0.6); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background: rgba(255,193,7,0.1);
+            border: 1px solid rgba(255,193,7,0.3);
+            border-radius: 50px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .contact-item:hover {
+            background: rgba(255,193,7,0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255,193,7,0.3);
+            border-color: var(--primary);
+        }
+
+        .contact-item i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        /* تأثيرات الأمواج */
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%230a0a0a" fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+        }
+
+        /* قسم معرض الصور */
+        .gallery-section {
+            padding: 100px 50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 60px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            border-radius: 2px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            height: 300px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: all 0.4s;
+            border: 2px solid transparent;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 20px 50px rgba(255,193,7,0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 30px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* قسم المعدات الثقيلة */
+        .equipment-section {
+            padding: 100px 50px;
+            background: linear-gradient(135deg, rgba(255,193,7,0.05) 0%, transparent 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .equipment-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,193,7,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .equipment-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255,193,7,0.2);
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .equipment-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,193,7,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .equipment-card:hover::before {
+            left: 100%;
+        }
+
+        .equipment-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(255,193,7,0.2);
+        }
+
+        .equipment-img {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .equipment-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .equipment-card:hover .equipment-img img {
+            transform: scale(1.1);
+        }
+
+        .equipment-content {
+            padding: 25px;
+        }
+
+        .equipment-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* النظام السينمائي في الأسفل */
+        .cinematic-footer {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .cinematic-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9));
+            z-index: 1;
+        }
+
+        .cinematic-slideshow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            animation: slideShow 20s infinite;
+            filter: brightness(0.4);
+        }
+
+        .slide:nth-child(1) { background-image: url('https://ar.pngtree.com/freebackground/powerful-yellow-excavator-shoveling-dirt-at-busy-construction-site-photo_17926722.html'); animation-delay: 0s; }
+        .slide:nth-child(2) { background-image: url('https://ar.pngtree.com/freebackground/heavy-excavator-bucket-digging-deep-at-busy-construction-site-photo_17926697.html'); animation-delay: 4s; }
+        .slide:nth-child(3) { background-image: url('https://ar.pngtree.com/freebackground/excavator-with-shovel-attachment-at-rental-company-site-in-asia-photo_11869406.html'); animation-delay: 8s; }
+        .slide:nth-child(4) { background-image: url('https://ar.pngtree.com/freebackground/equipment-specifically-designed-for-installing-large-diameter-pipe-in-a-trench-photo_4106365.html'); animation-delay: 12s; }
+        .slide:nth-child(5) { background-image: url('https://ar.pngtree.com/freebackground/excavator-bulldozer-and-dump-truck-working-on-construction-site_16285721.html'); animation-delay: 16s; }
+
+        @keyframes slideShow {
+            0%, 20% { opacity: 0; transform: scale(1.1); }
+            5%, 15% { opacity: 1; }
+            20%, 100% { opacity: 0; }
+        }
+
+        .login-container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 40px;
+            background: rgba(0,0,0,0.8);
+            border-radius: 30px;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 100px rgba(255,193,7,0.3);
+            backdrop-filter: blur(10px);
+            max-width: 600px;
+            width: 90%;
+        }
+
+        .login-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            text-shadow: 0 0 30px rgba(255,193,7,0.5);
+        }
+
+        .login-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .cinematic-btn {
+            display: inline-block;
+            padding: 20px 60px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: #000;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(255,193,7,0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cinematic-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .cinematic-btn:hover::before {
+            left: 100%;
+        }
+
+        .cinematic-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(255,193,7,0.6);
+        }
+
+        .cinematic-btn i {
+            margin-left: 10px;
+            animation: arrowMove 1s infinite;
+        }
+
+        @keyframes arrowMove {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-5px); }
+        }
+
+        /* تأثيرات الضوء المتحركة */
+        .light-beam {
+            position: absolute;
+            width: 200px;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,193,7,0.1), transparent);
+            transform: skewX(-20deg);
+            animation: lightSweep 3s infinite;
+        }
+
+        @keyframes lightSweep {
+            0% { left: -200px; }
+            100% { left: calc(100% + 200px); }
+        }
+
+        /* الفوتر النهائي */
+        .final-footer {
+            background: #000;
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid rgba(255,193,7,0.2);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,193,7,0.1);
+            border: 1px solid var(--primary);
+            border-radius: 50%;
+            color: var(--primary);
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: #000;
+            transform: translateY(-5px) rotate(360deg);
+            box-shadow: 0 0 30px rgba(255,193,7,0.5);
+        }
+
+        /* تأثير الكتابة */
+        .typing-text {
+            overflow: hidden;
+            white-space: nowrap;
+            border-left: 3px solid var(--primary);
+            animation: typing 3s steps(40) forwards, blink 1s infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        /* تأثيرات إضافية */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: sparkle 2s linear infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* استجابة للشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .navbar { padding: 15px 20px; }
+            .hero-title { font-size: 2.5rem; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .contact-info { flex-direction: column; gap: 20px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- جسيمات متحركة في الخلفية -->
+    <div id="particles-js"></div>
+
+    <!-- شريط التنقل -->
+    <nav class="navbar" id="navbar">
+        <div class="logo-container">
+            <img src="https://image2url.com/r2/default/images/1774790010166-66f47fd4-007c-464a-bf00-ff91bbc50c49.jpg" alt="Logo" class="logo-img">
+            <span class="company-name">Groupe GLTM</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#gallery">معرض الصور</a></li>
+            <li><a href="#equipment">المعدات</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+    </nav>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content" data-aos="zoom-in">
+            <div class="hero-logo">
+                <img src="https://image2url.com/r2/default/images/1774790010166-66f47fd4-007c-464a-bf00-ff91bbc50c49.jpg" alt="GLTM Logo">
+            </div>
+            <h1 class="hero-title">Groupe GLTM</h1>
+            <p class="hero-subtitle">نحن نقدم حلولاً متكاملة في مجال تأجير المعدات الثقيلة والآليات</p>
+            
+            <div class="contact-info">
+                <div class="contact-item" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-phone"></i>
+                    <span>0667671123</span>
+                </div>
+                <div class="contact-item" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-envelope"></i>
+                    <span>belhiouani.location@gmail.com</span>
+                </div>
+                <div class="contact-item" data-aos="fade-up" data-aos-delay="300" onclick="window.open('https://www.facebook.com/GLTM.Rental', '_blank')">
+                    <i class="fab fa-facebook"></i>
+                    <span>تابعنا على فيسبوك</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="wave"></div>
+    </section>
+
+    <!-- معرض الصور -->
+    <section class="gallery-section" id="gallery">
+        <h2 class="section-title" data-aos="fade-up">معرض الصور</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="100">
+                <img src="https://image2url.com/r2/default/images/1774790137979-a399f7d6-3388-4ccd-95ea-c8f0456e589b.jpg" alt="Logo 2">
+                <div class="gallery-overlay">
+                    <h3>شعار الشركة</h3>
+                </div>
+            </div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+                <img src="https://image2url.com/r2/default/images/1774790231792-3d825cfa-bff8-464f-be56-de6cf4f4c5d3.jpg" alt="Image 1">
+                <div class="gallery-overlay">
+                    <h3>معداتنا في العمل</h3>
+                </div>
+            </div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+                <img src="https://image2url.com/r2/default/images/1774790359160-ac37f962-5a83-483c-a0b7-a1d6fe9ceb83.jpg" alt="Image 2">
+                <div class="gallery-overlay">
+                    <h3>مشاريعنا</h3>
+                </div>
+            </div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="400">
+                <img src="https://image2url.com/r2/default/images/1774790438219-006336b0-511a-4740-a1c9-dc97daafd58c.jpg" alt="Image 3">
+                <div class="gallery-overlay">
+                    <h3>الآليات الثقيلة</h3>
+                </div>
+            </div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="500">
+                <img src="https://image2url.com/r2/default/images/1774790483158-cdc33a11-b0ac-4a55-8f45-249a0ba82832.jpg" alt="Image 4">
+                <div class="gallery-overlay">
+                    <h3>أحدث المعدات</h3>
+                </div>
+            </div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="600">
+                <img src="https://image2url.com/r2/default/images/1774790597658-129c3e8b-755c-4c29-809f-d5cc961591c7.jpg" alt="Image 5">
+                <div class="gallery-overlay">
+                    <h3>فريق العمل</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المعدات الثقيلة -->
+    <section class="equipment-section" id="equipment">
+        <h2 class="section-title" data-aos="fade-up">معداتنا الثقيلة</h2>
+        <div class="equipment-grid">
+            <div class="equipment-card" data-aos="flip-left" data-aos-delay="100">
+                <div class="equipment-img">
+                    <img src="https://ar.pngtree.com/freebackground/powerful-yellow-excavator-shoveling-dirt-at-busy-construction-site-photo_17926722.html" alt="Excavator">
+                </div>
+                <div class="equipment-content">
+                    <h3 class="equipment-title">حفارات ثقيلة</h3>
+                    <p>أحدث موديلات الحفارات للأعمال الكبرى</p>
+                </div>
+            </div>
+            <div class="equipment-card" data-aos="flip-left" data-aos-delay="200">
+                <div class="equipment-img">
+                    <img src="https://ar.pngtree.com/freebackground/heavy-excavator-bucket-digging-deep-at-busy-construction-site-photo_17926697.html" alt="Excavator Bucket">
+                </div>
+                <div class="equipment-content">
+                    <h3 class="equipment-title">جرافات عميقة</h3>
+                    <p>معدات حفر للمشاريع الضخمة</p>
+                </div>
+            </div>
+            <div class="equipment-card" data-aos="flip-left" data-aos-delay="300">
+                <div class="equipment-img">
+                    <img src="https://ar.pngtree.com/freebackground/excavator-with-shovel-attachment-at-rental-company-site-in-asia-photo_11869406.html" alt="Shovel">
+                </div>
+                <div class="equipment-content">
+                    <h3 class="equipment-title">معدات الشحن</h3>
+                    <p>آليات متخصصة في نقل المواد</p>
+                </div>
+            </div>
+            <div class="equipment-card" data-aos="flip-left" data-aos-delay="400">
+                <div class="equipment-img">
+                    <img src="https://ar.pngtree.com/freebackground/dump-truck-in-limestone-mining-heavy-machinery-mining-in-the-quarry_15459351.html" alt="Dump Truck">
+                </div>
+                <div class="equipment-content">
+                    <h3 class="equipment-title">شاحنات قلابة</h3>
+                    <p>لنقل المواد الثقيلة والضخمة</p>
+                </div>
+            </div>
+            <div class="equipment-card" data-aos="flip-left" data-aos-delay="500">
+                <div class="equipment-img">
+                    <img src="https://ar.pngtree.com/freebackground/construction-machine-road-repair-work_15536236.html" alt="Road Repair">
+                </div>
+                <div class="equipment-content">
+                    <h3 class="equipment-title">معدات الطرق</h3>
+                    <p>آليات صيانة وإنشاء الطرق</p>
+                </div>
+            </div>
+            <div class="equipment-card" data-aos="flip-left" data-aos-delay="600">
+                <div class="equipment-img">
+                    <img src="https://ar.pngtree.com/freebackground/yellow-truck-crane-isolated_15591436.html" alt="Crane">
+                </div>
+                <div class="equipment-content">
+                    <h3 class="equipment-title">رافعات</h3>
+                    <p>رافعات متنقلة للأثقال الثقيلة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- النظام السينمائي - تسجيل الدخول -->
+    <section class="cinematic-footer" id="login">
+        <div class="cinematic-slideshow">
+            <div class="slide"></div>
+            <div class="slide"></div>
+            <div class="slide"></div>
+            <div class="slide"></div>
+            <div class="slide"></div>
+        </div>
+        <div class="cinematic-bg"></div>
+        
+        <div class="light-beam"></div>
+        <div class="light-beam" style="animation-delay: 1.5s;"></div>
+        
+        <div class="login-container" data-aos="zoom-in">
+            <h2 class="login-title">النظام السينمائي</h2>
+            <p class="login-subtitle">
+                أهلاً بك في بوابة العملاء الخاصة بـ Groupe GLTM<br>
+                سجل دخولك الآن للوصول إلى حسابك وإدارة طلباتك
+            </p>
+            <a href="https://morchidbz32-hue.github.io/Gltm2/" class="cinematic-btn" target="_blank">
+                سجل دخولك من هنا
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            
+            <div class="social-links" style="margin-top: 30px;">
+                <a href="tel:0667671123" title="اتصل بنا"><i class="fas fa-phone"></i></a>
+                <a href="mailto:belhiouani.location@gmail.com" title="راسلنا"><i class="fas fa-envelope"></i></a>
+                <a href="https://www.facebook.com/GLTM.Rental" target="_blank" title="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر النهائي -->
+    <footer class="final-footer">
+        <p>&copy; 2024 Groupe GLTM. جميع الحقوق محفوظة.</p>
+        <p style="margin-top: 10px; color: var(--primary);">تأجير المعدات الثقيلة - نحن الأفضل دائماً</p>
+    </footer>
+
+    <!-- مكتبات JavaScript -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        // تهيئة Animate On Scroll
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // تأثير الجزيئات
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: '#FFC107' },
+                shape: { type: 'circle' },
+                opacity: { value: 0.5, random: true },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: '#FFC107',
+                    opacity: 0.2,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: 'none',
+                    random: true,
+                    straight: false,
+                    out_mode: 'out',
+                    bounce: false,
+                }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: {
+                    onhover: { enable: true, mode: 'repulse' },
+                    onclick: { enable: true, mode: 'push' },
+                    resize: true
+                }
+            }
+        });
+
+        // تأثير التمرير على شريط التنقل
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // إنشاء تأثيرات الومضات العشوائية
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.top = Math.random() * 100 + 'vh';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => sparkle.remove(), 2000);
+        }
+
+        setInterval(createSparkle, 500);
+
+        // تأثير الكتابة على العنوان الرئيسي
+        const heroTitle = document.querySelector('.hero-title');
+        heroTitle.style.width = '0';
+        setTimeout(() => {
+            heroTitle.style.width = '100%';
+        }, 500);
+    </script>
+</body>
+</html>
